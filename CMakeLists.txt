@@ -3,6 +3,10 @@ project(Music-Manager C)
 
 set(CMAKE_C_STANDARD 99)
 
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+
 # ---------------------------------------------------------
 # Fetch Raylib automatically (no need for manual install)
 # ---------------------------------------------------------
