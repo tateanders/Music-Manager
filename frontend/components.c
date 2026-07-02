@@ -23,7 +23,7 @@ void renderBackButton() {
         .layout = {
             .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER },
             .sizing = { CLAY_SIZING_FIXED(100), CLAY_SIZING_GROW(0) },
-            .padding = { .left = 10 }
+            .padding = { .left = 50 }
         },
         .floating = { .attachTo = CLAY_ATTACH_TO_PARENT },
         .backgroundColor = GARNET,
@@ -91,7 +91,7 @@ void renderSongButton(struct song* song, int pos) {
         CLAY_TEXT(title, CLAY_TEXT_CONFIG({ 
             .wrapMode = CLAY_TEXT_WRAP_WORDS,
             .fontId = GOTHIC, 
-            .fontSize = 40, 
+            .fontSize = 32, 
             .textColor = GARNET
         }));
         CLAY_TEXT(artist, CLAY_TEXT_CONFIG({ 
@@ -248,10 +248,30 @@ void renderTagsButton() {
     }
 }
 
+void renderDupsButton() {
+    Clay_ElementId bId = Clay__HashString(CLAY_STRING("Find Dups"), 0);
+    CLAY( bId, {
+        // .id = bId,
+        .layout = {
+            .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER },
+            .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(75) },
+        },
+        .backgroundColor = BLUEGRAY,
+        .cornerRadius = 8,
+    }){
+        CLAY_TEXT(CLAY_STRING("Find Dups"), CLAY_TEXT_CONFIG({
+            .fontId = GOTHIC,
+            .fontSize = 32,
+            .textColor = OLDGOLD
+        }));
+    }
+}
+
 void renderSidebarButton(int wasPressed) {
     if (wasPressed) {
         renderGreenButton();
     } else {
         renderTagsButton();
     }
+    renderDupsButton();
 }
